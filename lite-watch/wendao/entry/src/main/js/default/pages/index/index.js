@@ -10,6 +10,9 @@ export default {
     moreList: []
   },
   onInit() {
+    try { this.__init(); } catch (e) { this.vm = Object.assign({}, this.vm, { toast: '启动异常: ' + (e && e.message ? e.message : e) }); }
+  },
+  __init() {
     this.moreList = getMoreList();
     this.vm = getVM();
     try {

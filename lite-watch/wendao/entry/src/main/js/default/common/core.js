@@ -72,6 +72,51 @@ var window = {
 };
 var navigator = { clipboard: null };
 var getComputedStyle = function () { return { getPropertyValue: function () { return ''; } }; };
+// ================= ES5 环境缺失 API 的 polyfill（JerryScript 没有 ES6 内置方法） =================
+var __polyfills = (function () {
+  if (typeof Object.assign !== "function") {
+    Object.assign = function (target) {
+      if (target == null) throw new TypeError("Cannot convert undefined or null to object");
+      var to = Object(target);
+      for (var i = 1; i < arguments.length; i++) {
+        var src = arguments[i];
+        if (src == null) continue;
+        for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) to[k] = src[k]; }
+      }
+      return to;
+    };
+  }
+  if (!Array.prototype.find) {
+    Array.prototype.find = function (pred, thisArg) {
+      for (var i = 0; i < this.length; i++) { if (pred.call(thisArg, this[i], i, this)) return this[i]; }
+      return undefined;
+    };
+  }
+  if (!Array.prototype.findIndex) {
+    Array.prototype.findIndex = function (pred, thisArg) {
+      for (var i = 0; i < this.length; i++) { if (pred.call(thisArg, this[i], i, this)) return i; }
+      return -1;
+    };
+  }
+  if (!Array.prototype.includes) {
+    Array.prototype.includes = function (x, from) {
+      var len = this.length; var i = from || 0;
+      for (; i < len; i++) { if (this[i] === x || (x !== x && this[i] !== this[i])) return true; }
+      return false;
+    };
+  }
+  if (!String.prototype.includes) {
+    String.prototype.includes = function (x, pos) { return this.indexOf(x, pos || 0) !== -1; };
+  }
+  if (!String.prototype.startsWith) {
+    String.prototype.startsWith = function (x, pos) { pos = pos || 0; return this.substr(pos, x.length) === x; };
+  }
+  if (!String.prototype.endsWith) {
+    String.prototype.endsWith = function (x) { return this.indexOf(x, this.length - x.length) !== -1; };
+  }
+  return true;
+})();
+
 // ================= 垫片结束 =================
 
 
@@ -9103,7 +9148,7 @@ function __buildSubView(v) {
 }
 
 function buildVM() {
-  var vm = { screen: __screen, toast: __toastMsg, hasSave: hasSave() };
+  var vm = { screen: __screen, toast: __toastMsg, hasSave: hasSave(), qs: [], items: [], log: [], battle: null, battleCmds: [], dujie: null, dujieCmds: [], top: { time: "", loc: "" }, panelTitle: "", storyText: "", subKind: "", create: {} };
   if (__screen === 'create' && CG) {
     vm.create = {
       name: CG.name || '（未命名）',
