@@ -1,0 +1,8 @@
+{
+  "name": "wendao-watch",
+  "version": "1.9.0",
+  "type": "module",
+  "scripts": {
+    "build": "hmlwsdk build"
+  }
+}

@@ -1,0 +1,8 @@
+<div class="page">
+  <text class="title">问道长生</text>
+  <text class="sub">手表版 · GT2~GT5</text>
+  <div class="btn" onclick="tap">
+    <text class="btn-t">进入仙途</text>
+  </div>
+  <text class="tip">{{tip}}</text>
+</div>

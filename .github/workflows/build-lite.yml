@@ -1,0 +1,53 @@
+name: Build LiteWearable App (hmlwsdk)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "LiteWearable 工程目录"
+        required: true
+        default: "lite-watch/wendao"
+        type: string
+
+jobs:
+  build-lite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+
+      - name: 检出 hmlwsdk（含 ace-loader 子模块）
+        uses: actions/checkout@v4
+        with:
+          repository: kqakqakqa/hmlwsdk
+          ref: debug
+          submodules: recursive
+          path: .hmlwsdk
+
+      - name: 准备 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 安装 hmlwsdk 依赖
+        run: |
+          set -e
+          cd .hmlwsdk
+          npm install --no-audit --no-fund
+          cd src/ace-loader
+          npm install --no-audit --no-fund
+
+      - name: 构建 LiteWearable 应用
+        run: |
+          set -e
+          node .hmlwsdk/bin/hmlwsdk.js build "${{ inputs.project_dir }}"
+          echo "=== build 输出 ==="
+          ls -la "${{ inputs.project_dir }}/build"
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: wendao-lite-app
+          path: |
+            lite-watch/wendao/build/*
+          if-no-files-found: error

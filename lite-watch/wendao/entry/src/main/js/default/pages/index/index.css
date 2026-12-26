@@ -1,0 +1,7 @@
+.page{width:466px;height:466px;background-color:#FBF8F1;flex-direction:column;align-items:center;justify-content:center}
+.title{font-size:56px;font-weight:bold;color:#2E2A23;letter-spacing:10px;margin-bottom:10px}
+.sub{font-size:20px;color:#8C8578;margin-bottom:38px}
+.btn{width:220px;height:62px;border-radius:31px;background-color:#7B5CB8;align-items:center;justify-content:center;margin-bottom:24px}
+.btn:active{background-color:#6a4ca6}
+.btn-t{font-size:26px;color:#FFFFFF;letter-spacing:4px}
+.tip{font-size:20px;color:#8C8578}
