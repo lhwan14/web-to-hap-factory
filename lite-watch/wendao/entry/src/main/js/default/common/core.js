@@ -472,7 +472,7 @@ function renderCreate(){
  // 六维
  h+='<div class="cg-block"><div class="cg-label">七、六维分配（每维1点起，额外60点，上限'+cap+'）</div>';
  h+='<div class="stat-alloc">';
- STAT_KEY.forEach(([k,n])=>{h+=`<div class="stat-line"><span class="sn">${n}</span><button class="step-btn" onclick="cgStat('${k}',-1)">−</button><span class="sv">${CG.stat[k]}</span><button class="step-btn" onclick="cgStat('${k}',1)">＋</button></div>`});
+ STAT_KEY.forEach(function(__kv){var k=__kv[0],n=__kv[1];h+=`<div class="stat-line"><span class="sn">${n}</span><button class="step-btn" onclick="cgStat('${k}',-1)">−</button><span class="sv">${CG.stat[k]}</span><button class="step-btn" onclick="cgStat('${k}',1)">＋</button></div>`});
  h+='</div><div class="alloc-info">剩余可分配点数：<b>'+CG.statPts+'</b></div></div>';
  // 天赋
  h+='<div class="cg-block"><div class="cg-label">八、天赋（'+cgPts()+'点）</div><div class="opt-grid">';
@@ -1700,48 +1700,9 @@ function daoHaoGen(name){
  var w=words[Math.floor(Math.random()*words.length)];
  return first+w+'子';
 }
-async function llmGenerateName(){
- try{
-  var btn=document.querySelector('.cg-btn-ai');
-  if(btn){btn.disabled=true;btn.textContent='生成中…';}
-  var resp=await fetch('http://127.0.0.1:8080/v1/chat/completions',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({
-    model:'qwen-local',
-    messages:[{role:'user',content:'为一个修仙文字游戏生成一个仙侠风格角色名字，只输出名字，不要任何解释，2-4个中文字'}],
-    max_tokens:16,
-    temperature:0.8
-   })
-  });
-  var data=await resp.json();
-  var name=data.choices&&data.choices[0]?data.choices[0].message.content.trim():'';
-  name=name.replace(/[^\u4e00-\u9fa5]/g,'').slice(0,4);
-  if(name&&name.length>=2){CG.name=name;renderCreate();toast('AI 已起名：'+name);}
-  else toast('AI 起名未返回可用名字，可手动输入');
- }catch(e){toast('本地模型不可用：'+e.message);}
- finally{
-  var btn=document.querySelector('.cg-btn-ai');
-  if(btn){btn.disabled=false;btn.textContent='AI 起名';}
- }
-}
+function llmGenerateName(){ CG.name = '问道' + rnd(9000); }
 // 通用：调用本地小模型生成短名（失败返回 null，不阻塞流程）
-async function llmGenName(prompt,maxLen){
- try{
-  var ctl=new AbortController();
-  var t=setTimeout(function(){ctl.abort()},8000);
-  var resp=await fetch('http://127.0.0.1:8080/v1/chat/completions',{
-   method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
-   body:JSON.stringify({model:'qwen-local',messages:[{role:'user',content:prompt}],max_tokens:16,temperature:0.85})
-  });
-  clearTimeout(t);
-  var data=await resp.json();
-  var name=data.choices&&data.choices[0]?String(data.choices[0].message.content||'').trim():'';
-  name=name.replace(/[^\u4e00-\u9fa5]/g,'').slice(0,(maxLen||4));
-  if(name&&name.length>=2)return name;
-  return null;
- }catch(e){return null;}
-}
+function llmGenName(prompt,maxLen){ return ''; }
 function startWildBattle(){S.battle=makeBattle('yezhu')}
 function makeBattle(type){
  var pr=S.realm,ps=S.sub,eRealm=pr,eSub=rnd(4)-1;
