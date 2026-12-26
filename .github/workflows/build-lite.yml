@@ -43,6 +43,27 @@ jobs:
           sed -i 's/for (const profile of BUILD_PROFILES) {/for (const profile of BUILD_PROFILES.filter(function (p) { return p.id === "api10"; })) {/' .hmlwsdk/src/build.js
           grep -n "BUILD_PROFILES.filter" .hmlwsdk/src/build.js
 
+      - name: 用 Babel 降级业务 JS 到 ES5（JerryScript 快照兼容）
+        run: |
+          set -e
+          npm install --no-save @babel/core @babel/preset-env
+          node -e '
+            const babel = require("@babel/core");
+            const fs = require("fs");
+            const files = [
+              "lite-watch/wendao/entry/src/main/js/default/common/core.js",
+              "lite-watch/wendao/entry/src/main/js/default/pages/index/index.js"
+            ];
+            for (const f of files) {
+              const out = babel.transformSync(fs.readFileSync(f, "utf8"), {
+                presets: [["@babel/preset-env", { targets: { ie: "11" }, modules: false }]],
+                sourceType: "module", filename: f, babelrc: false, configFile: false
+              }).code;
+              fs.writeFileSync(f, out);
+              console.log("transpiled", f, out.length);
+            }
+          '
+
       - name: 构建 LiteWearable 应用
         run: |
           set -e
