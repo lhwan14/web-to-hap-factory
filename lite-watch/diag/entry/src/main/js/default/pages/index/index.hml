@@ -1,0 +1,7 @@
+<div class="page">
+  <text class="t1">问道长生 · 启动诊断</text>
+  <text class="t2">{{msg}}</text>
+  <div class="btn" onclick="go">
+    <text class="bt">开始诊断</text>
+  </div>
+</div>
