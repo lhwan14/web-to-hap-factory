@@ -70,7 +70,7 @@ jobs:
         with:
           name: wendao-lite-app
           path: |
-            lite-watch/wendao/build/*
+            ${{ inputs.project_dir }}/build/*
           if-no-files-found: error
 
       - name: 失败时导出中间产物
