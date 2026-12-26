@@ -356,8 +356,8 @@ function normalizeState(d){
  s.dongfu=Object.assign({lingqi:'普通',fac:{}},d.dongfu||{});
  s.dongfu.fac=Object.assign({},(d.dongfu||{}).fac);
  s.inv=(d.inv||[]).map(it=>{
-  if(!it.type&&/丹/.test(it.name))it.type='pill';
-  if(!it.type&&/符箓/.test(it.name))it.type='fu';
+  if(!it.type&&new RegExp("丹").test(it.name))it.type='pill';
+  if(!it.type&&new RegExp("符箓").test(it.name))it.type='fu';
   return it;
  });
  s.fashu=(d.fashu||[]).map(f=>typeof f==='string'?{name:f,lv:1,exp:0}:{name:f.name||'法术',lv:f.lv||1,exp:f.exp||0});
@@ -637,8 +637,8 @@ function bar(cur,max,color){
 }
 function xianzi(){
  var t=S.look||'';
- if(/仙/.test(t))return '仙姿';if(/超凡|脱俗|绝世|倾城/.test(t))return '超凡';
- if(/俊秀|出众|俊美|美人|绝色/.test(t))return '出众';if(/清秀|端正|耐看|清丽/.test(t))return '清秀';
+ if(new RegExp("仙").test(t))return '仙姿';if(new RegExp("超凡|脱俗|绝世|倾城").test(t))return '超凡';
+ if(new RegExp("俊秀|出众|俊美|美人|绝色").test(t))return '出众';if(new RegExp("清秀|端正|耐看|清丽").test(t))return '清秀';
  return '凡姿';
 }
 function linggenText(){
@@ -821,7 +821,7 @@ function renderScene(){
  body.innerHTML=h;
 }
 function tagName(t){return{ping:'平和',ji:'机缘',feng:'风险',qing:'情缘',mo:'魔道',xiong:'凶险',event:'天机'}[t]||''}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function esc(s){return s.replace(new RegExp("&", "g"),'&amp;').replace(new RegExp("<", "g"),'&lt;').replace(new RegExp(">", "g"),'&gt;')}
 function renderLog(){
  if(!S.log.length)return '';
  var h='<div class="log-box">';
@@ -1868,12 +1868,12 @@ function usePillInBattle(){
  var h='<div style="font-size:14px">选择丹药：</div><div class="sub-list">';
  var pills=S.inv.filter(i=>i.type==='pill');
  if(!pills.length){toast('没有丹药');return}
- pills.forEach((p,i)=>{var _no=/筑基|突破丹药/.test(p.name);h+=`<div class="sub-item"><div class="si-info"><div class="si-name">${p.name}×${p.qty}</div><div class="si-desc">${_no?'需在大突破时使用':'战斗中服食'}</div></div><button class="si-btn" ${_no?'disabled':''} onclick="eatPillBattle('${p.name}')">服食</button></div>`});
+ pills.forEach((p,i)=>{var _no=new RegExp("筑基|突破丹药").test(p.name);h+=`<div class="sub-item"><div class="si-info"><div class="si-name">${p.name}×${p.qty}</div><div class="si-desc">${_no?'需在大突破时使用':'战斗中服食'}</div></div><button class="si-btn" ${_no?'disabled':''} onclick="eatPillBattle('${p.name}')">服食</button></div>`});
  h+='</div><div class="back-row"><button class="btn-back" onclick="renderAll()">返回战斗</button></div>';
  document.getElementById('sceneBody').innerHTML=h;
 }
 function eatPillBattle(name){
- if(/筑基|突破丹药/.test(name)){toast(name+'需在大突破时使用，不可直接服食');return}
+ if(new RegExp("筑基|突破丹药").test(name)){toast(name+'需在大突破时使用，不可直接服食');return}
  removeItem(name,1);
  if(name.indexOf('回血')>=0||name.indexOf('聚气')>=0){S.qixue=Math.min(S.maxQX,S.qixue+(name.indexOf('中品')>=0?60:20))}
  if(name.indexOf('回灵')>=0)S.lingli=Math.min(S.maxLL,S.lingli+50);
@@ -2003,7 +2003,7 @@ function renderBag(body){
  if(!S.inv.length)h+='<div class="si-desc">空空如也</div>';
  h+='<div class="sub-list">';
  S.inv.forEach(p=>{
-  var canEat=p.type==='pill'&&!/筑基|突破丹药/.test(p.name);
+  var canEat=p.type==='pill'&&!new RegExp("筑基|突破丹药").test(p.name);
   h+=`<div class="sub-item"><div class="si-info"><div class="si-name">${p.name}×${p.qty} ${p.rank?'<span class="si-desc">['+p.rank+']</span>':''}</div></div>${canEat?`<button class="si-btn" onclick="eatSafe('${p.name}')">服食</button>`:''}</div>`;
  });
  h+='</div>';
@@ -4877,7 +4877,7 @@ function swordCheckAchieves(){
     }
   });
   newly.forEach(function(a){
-    var m=a.rew.match(/灵石\+(\d+)/);
+    var m=a.rew.match(new RegExp("灵石\\+(\\d+)"));
     if(m){S.lingshi+=parseInt(m[1]);}
     addLog('【剑修成就】'+a.name+'：'+a.rew);
   });
@@ -7471,7 +7471,7 @@ function openAIChat(){
     ['剑道心得', '请以剑道宗师身份，给我一段剑道感悟。']
   ];
   quicks.forEach(function(q){
-    html += '<button class="cmd" style="margin-top:4px;font-size:13px" onclick="quickAIChat(\''+q[1].replace(/'/g,"\\'")+'\')">'+q[0]+'</button>';
+    html += '<button class="cmd" style="margin-top:4px;font-size:13px" onclick="quickAIChat(\''+q[1].replace(new RegExp("'", "g"),"\\'")+'\')">'+q[0]+'</button>';
   });
   html += '</div></div>';
   if(panel){ panel.innerHTML = html; panel.classList.add('open'); }
@@ -7511,7 +7511,7 @@ function appendAIChat(who, text, cls){
   if(!log) return;
   var div = document.createElement('div');
   div.style.marginBottom = '8px';
-  div.innerHTML = '<b style="color:'+(cls==='user'?'var(--zijin)':'var(--qingyu)')+'">'+who+'：</b>'+text.replace(/\n/g,'<br>');
+  div.innerHTML = '<b style="color:'+(cls==='user'?'var(--zijin)':'var(--qingyu)')+'">'+who+'：</b>'+text.replace(new RegExp("\\n", "g"),'<br>');
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
 }
@@ -7529,7 +7529,7 @@ function genAIEvent(callback){
   llmCall(sysPrompt, userPrompt, function(resp, err){
     if(err || !resp){ callback(null); return; }
     try {
-      var jsonMatch = resp.match(/\{[\s\S]*\}/);
+      var jsonMatch = resp.match(new RegExp("\\{[\\s\\S]*\\}"));
       if(jsonMatch){
         var ev = JSON.parse(jsonMatch[0]);
         callback(ev);
@@ -7855,7 +7855,7 @@ function initV23(){
   if(typeof WUDAO_BRANCH !== 'undefined'){
     NEW_SKILLS_V23.forEach(function(sk){
       if(!WUDAO_BRANCH.find(function(w){return w[0]===sk.name})){
-        WUDAO_BRANCH.push([sk.name.toLowerCase().replace(/\s/g,'_'), sk.name+'，'+sk.desc]);
+        WUDAO_BRANCH.push([sk.name.toLowerCase().replace(new RegExp("\\s", "g"),'_'), sk.name+'，'+sk.desc]);
       }
     });
   }
@@ -7873,7 +7873,7 @@ function initV22(){
   if(typeof WUDAO_BRANCH !== 'undefined'){
     NEW_SKILLS_V22.forEach(function(sk){
       if(!WUDAO_BRANCH.find(function(w){return w[0]===sk.name})){
-        WUDAO_BRANCH.push([sk.name.toLowerCase().replace(/\s/g,'_'), sk.name+'，'+sk.desc]);
+        WUDAO_BRANCH.push([sk.name.toLowerCase().replace(new RegExp("\\s", "g"),'_'), sk.name+'，'+sk.desc]);
       }
     });
   }
@@ -9025,7 +9025,7 @@ function __buildSubView(v) {
     out.text = '物品（乾坤袋）· 灵石' + S.lingshi;
     if (!S.inv.length) items.push({ label: '空空如也', disabled: true, act: '' });
     S.inv.forEach(function (p) {
-      var canEat = p.type === 'pill' && !/筑基|突破丹药/.test(p.name);
+      var canEat = p.type === 'pill' && !new RegExp("筑基|突破丹药").test(p.name);
       items.push({ label: p.name + '×' + p.qty + (p.rank ? ' [' + p.rank + ']' : ''), sub: canEat ? '点击服食' : '不可直接服食', act: canEat ? 'use:' + p.name : '', disabled: !canEat });
     });
     out.text += '\n主修功法：' + (S.gongfa.length ? S.gongfa[0].name + '（' + S.gongfa[0].rank + '阶 Lv' + (S.gongfa[0].lv || 1) + '）' : '无') + '\n法术：' + (S.fashu.length ? S.fashu.map(function (f) { return f.name + 'Lv' + f.lv; }).join('、') : '无');
