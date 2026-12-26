@@ -1,8 +1,161 @@
-<div class="page">
-  <text class="title">问道长生</text>
-  <text class="sub">手表版 · GT2~GT5</text>
-  <div class="btn" onclick="tap">
-    <text class="btn-t">进入仙途</text>
+<stack class="root">
+  <!-- 标题画面 -->
+  <div class="page title-page" if="{{vm.screen=='title'}}">
+    <text class="big-title">问道长生</text>
+    <text class="sub-title">手表版 · GT2~GT5</text>
+    <div class="menu-btn primary" on:click="doNew">
+      <text class="menu-tw">新开仙途</text>
+    </div>
+    <div class="menu-btn" if="{{vm.hasSave}}" on:click="doLoad">
+      <text class="menu-t">读取存档</text>
+    </div>
+    <text class="hint">liteWearable 移植版</text>
   </div>
-  <text class="tip">{{tip}}</text>
-</div>
+
+  <!-- 创角画面 -->
+  <div class="page create-page" if="{{vm.screen=='create'}}">
+    <text class="c-title">开 局 创 角</text>
+    <list class="c-list">
+      <list-item class="c-row">
+        <text class="c-k">姓名</text>
+        <text class="c-v">{{vm.create.name}}（{{vm.create.gender}}·{{vm.create.age}}岁）</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">模式</text>
+        <text class="c-v">{{vm.create.mode}}</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">出身</text>
+        <text class="c-v">{{vm.create.origin}}</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">道途</text>
+        <text class="c-v">{{vm.create.path}}</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">灵根</text>
+        <text class="c-v">{{vm.create.root}}</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">体质</text>
+        <text class="c-v">{{vm.create.phys}}</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">六维</text>
+        <text class="c-v">{{vm.create.stat}}</text>
+      </list-item>
+      <list-item class="c-row">
+        <text class="c-k">天赋</text>
+        <text class="c-v">{{vm.create.talent}}</text>
+      </list-item>
+    </list>
+    <div class="c-btns">
+      <div class="small-btn" on:click="doReroll">
+        <text class="small-t">换一个</text>
+      </div>
+      <div class="small-btn primary" on:click="doConfirm">
+        <text class="small-tw">确认开局</text>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏画面 -->
+  <div class="page game-page" if="{{vm.screen=='game'}}">
+    <div class="topbar">
+      <text class="top-time">{{vm.top.time}}</text>
+      <text class="top-loc">{{vm.top.loc}}</text>
+    </div>
+    <div class="qbar">
+      <div class="qs" for="{{vm.qs}}">
+        <text class="qs-t">{{$item.k}}</text>
+        <text class="qs-v">{{$item.v}}</text>
+      </div>
+    </div>
+
+    <list class="main-list">
+      <list-item class="ptitle-row">
+        <text class="ptitle">{{vm.panelTitle}}</text>
+      </list-item>
+      <list-item if="{{!!vm.storyText}}">
+        <text class="story">{{vm.storyText}}</text>
+      </list-item>
+
+      <!-- 战斗 -->
+      <list-item if="{{!!vm.battle}}" class="battle-box">
+        <text class="b-name">你 VS {{vm.battle.name}}（{{vm.battle.enemyRealm}}）</text>
+        <text class="b-hp">我 {{vm.battle.selfHp}}　敌 {{vm.battle.enemyHp}}</text>
+        <text class="b-log">{{vm.battle.logText}}</text>
+      </list-item>
+      <list-item for="{{vm.battleCmds}}" class="choice" on:click="tapBattle($idx)">
+        <text class="clabel">{{$item.label}}</text>
+      </list-item>
+
+      <!-- 渡劫 -->
+      <list-item if="{{!!vm.dujie}}" class="battle-box">
+        <text class="b-name">渡天劫</text>
+        <text class="b-hp">{{vm.dujie.text}}</text>
+        <text class="b-hp">气血 {{vm.dujie.hp}}</text>
+        <text class="b-log">{{vm.dujie.logText}}</text>
+      </list-item>
+      <list-item for="{{vm.dujieCmds}}" class="choice" on:click="tapDujie($idx)">
+        <text class="clabel">{{$item.label}}</text>
+      </list-item>
+
+      <!-- 选项 / 操作 -->
+      <list-item for="{{vm.items}}" class="choice" on:click="tapItem($idx)">
+        <text class="ctag" if="{{!!$item.tag}}">〔{{$item.tag}}〕</text>
+        <text class="clabel">{{$item.label}}</text>
+        <text class="csub" if="{{!!$item.sub}}">{{$item.sub}}</text>
+      </list-item>
+
+      <!-- 日志 -->
+      <list-item for="{{vm.log}}" class="log-row">
+        <text class="log-t">· {{$item}}</text>
+      </list-item>
+      <list-item class="bottom-pad"></list-item>
+    </list>
+
+    <!-- 底部导航 -->
+    <div class="navbar">
+      <div class="navbtn" on:click="doHome"><text class="navt">场景</text></div>
+      <div class="navbtn" on:click="doCultivate"><text class="navt">修炼</text></div>
+      <div class="navbtn" on:click="doExplore"><text class="navt">历练</text></div>
+      <div class="navbtn" on:click="toggleStatus"><text class="navt">状态</text></div>
+      <div class="navbtn" on:click="toggleMore"><text class="navt">更多</text></div>
+    </div>
+  </div>
+
+  <!-- 状态面板 -->
+  <div class="overlay" if="{{vm.screen=='game' && statusOpen}}">
+    <div class="sheet" on:click="noop">
+      <text class="sheet-title">状态</text>
+      <list class="sheet-list">
+        <list-item for="{{statusList}}" class="sheet-row">
+          <text class="sl-k">{{$item.k}}</text>
+          <text class="sl-v">{{$item.v}}</text>
+        </list-item>
+      </list>
+      <div class="small-btn" on:click="closeOverlays">
+        <text class="small-t">关闭</text>
+      </div>
+    </div>
+  </div>
+
+  <!-- 更多菜单 -->
+  <div class="overlay" if="{{vm.screen=='game' && moreOpen}}">
+    <div class="sheet" on:click="noop">
+      <text class="sheet-title">更多</text>
+      <list class="sheet-list">
+        <list-item for="{{moreList}}" class="more-row" on:click="tapMore($idx)">
+          <text class="more-t">{{$item.label}}</text>
+        </list-item>
+      </list>
+      <div class="small-btn" on:click="closeOverlays">
+        <text class="small-t">关闭</text>
+      </div>
+    </div>
+  </div>
+
+  <!-- 吐司提示 -->
+  <text class="toast" show="{{!!vm.toast}}">{{vm.toast}}</text>
+</stack>
