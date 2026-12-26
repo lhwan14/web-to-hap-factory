@@ -78,3 +78,18 @@ jobs:
           path: |
             lite-watch/wendao/build/*
           if-no-files-found: error
+
+      - name: 失败时导出中间产物
+        if: failure()
+        run: |
+          mkdir -p debug-out
+          find /tmp/hmlwsdk -maxdepth 6 -type f 2>/dev/null | head -80 || true
+          cp -r /tmp/hmlwsdk debug-out/ 2>/dev/null || true
+
+      - name: 上传调试产物
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-out
+          path: debug-out
+          if-no-files-found: ignore
