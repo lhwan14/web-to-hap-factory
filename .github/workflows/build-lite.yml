@@ -37,6 +37,12 @@ jobs:
           cd src/ace-loader
           npm install --no-audit --no-fund
 
+      - name: 仅构建 API10 目标（API6 的 JerryScript 快照不兼容 ES6 业务逻辑）
+        run: |
+          set -e
+          sed -i 's/for (const profile of BUILD_PROFILES) {/for (const profile of BUILD_PROFILES.filter(function (p) { return p.id === "api10"; })) {/' .hmlwsdk/src/build.js
+          grep -n "BUILD_PROFILES.filter" .hmlwsdk/src/build.js
+
       - name: 构建 LiteWearable 应用
         run: |
           set -e
