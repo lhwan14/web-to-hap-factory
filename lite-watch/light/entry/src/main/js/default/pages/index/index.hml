@@ -12,17 +12,32 @@
   </div>
 
   <div class="page center-page" if="{{vm.screen=='create'}}">
-    <text class="c-title">开局创角</text>
-    <list class="c-list">
-      <list-item class="c-row"><text class="c-k">姓名</text><text class="c-v">{{vm.create.name}} · {{vm.create.dao}} · {{vm.create.age}}岁</text></list-item>
-      <list-item class="c-row"><text class="c-k">模式</text><text class="c-v">{{vm.create.modeName}}</text></list-item>
-      <list-item class="c-row"><text class="c-k">出身</text><text class="c-v">{{vm.create.origin}}</text></list-item>
-      <list-item class="c-row"><text class="c-k">灵根</text><text class="c-v">{{vm.create.lg}}</text></list-item>
-      <list-item class="c-row"><text class="c-k">体质</text><text class="c-v">{{vm.create.phys}}</text></list-item>
-    </list>
+    <div class="c-title-wrap"><text class="c-title">开局创角</text></div>
+    <div class="c-card">
+      <div class="c-row">
+        <text class="c-k">姓名</text>
+        <text class="c-v">{{vm.create.name}} · {{vm.create.dao}} · {{vm.create.age}}岁</text>
+      </div>
+      <div class="c-row">
+        <text class="c-k">模式</text>
+        <text class="c-v">{{vm.create.modeName}}</text>
+      </div>
+      <div class="c-row">
+        <text class="c-k">出身</text>
+        <text class="c-v">{{vm.create.origin}}</text>
+      </div>
+      <div class="c-row">
+        <text class="c-k">灵根</text>
+        <text class="c-v">{{vm.create.lg}}</text>
+      </div>
+      <div class="c-row">
+        <text class="c-k">体质</text>
+        <text class="c-v">{{vm.create.phys}}</text>
+      </div>
+    </div>
     <div class="c-btns">
-      <div class="small-btn" on:click="doReroll"><text class="small-t">换一个</text></div>
-      <div class="small-btn main-a" on:click="doConfirm"><text class="small-tw">确认开局</text></div>
+      <div class="small-btn c-btn" on:click="doReroll"><text class="small-t">换一个</text></div>
+      <div class="small-btn main-a c-btn" on:click="doConfirm"><text class="small-tw">确认开局</text></div>
     </div>
   </div>
 
@@ -38,9 +53,9 @@
         <text class="qs-v">{{$item.v}}</text>
       </div>
     </div>
+    <div class="g-title"><text class="ptitle">{{vm.title}}</text></div>
+    <div class="g-text"><text class="story">{{vm.text}}</text></div>
     <list class="main-list">
-      <list-item class="ptitle-row"><text class="ptitle">{{vm.title}}</text></list-item>
-      <list-item if="{{!!vm.text}}"><text class="story">{{vm.text}}</text></list-item>
       <list-item for="{{vm.items}}" class="choice" on:click="tap($idx)">
         <text class="clabel">{{$item.tag}} · {{$item.label}}</text>
         <text class="csub" if="{{!!$item.sub}}">{{$item.sub}}</text>

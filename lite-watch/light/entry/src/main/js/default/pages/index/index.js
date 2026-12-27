@@ -295,7 +295,7 @@ function battleAct(a) {
       enemyTurn();
     }
   }
-  if (S.battle && S.battle.log.length > 6) S.battle.log.splice(0, S.battle.log.length - 6);
+  if (S.battle && S.battle.log.length > 3) S.battle.log.splice(0, S.battle.log.length - 3);
 }
 
 function enemyTurn() {
