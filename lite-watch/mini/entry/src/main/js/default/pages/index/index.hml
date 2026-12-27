@@ -1,0 +1,7 @@
+<div class="page">
+  <text class="t1">问道长生</text>
+  <text class="t2">{{msg}}</text>
+  <div class="btn" on:click="go">
+    <text class="bt">点我</text>
+  </div>
+</div>

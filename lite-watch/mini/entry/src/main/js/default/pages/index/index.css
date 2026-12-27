@@ -1,0 +1,5 @@
+.page { width: 100%; height: 100%; background-color: #FBF8F1; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+.t1 { font-size: 44px; color: #7B5CB8; margin-bottom: 12px; }
+.t2 { font-size: 22px; color: #2E2A23; margin-bottom: 18px; }
+.btn { width: 180px; height: 56px; border-radius: 28px; background-color: #7B5CB8; align-items: center; justify-content: center; }
+.bt { font-size: 24px; color: #FFFFFF; }
