@@ -1,0 +1,17 @@
+<stack class="root">
+  <div class="page" if="{{vm.ready}}">
+    <div class="spacer"></div>
+    <div class="title-bar"><text class="title">{{vm.title}}</text></div>
+    <div class="text-box"><text class="text">{{vm.text}}</text></div>
+    <list class="mlist">
+      <list-item for="{{vm.items}}" class="row" on:click="tap($idx)">
+        <text class="rl">{{$item.tag}} · {{$item.label}}</text>
+        <text class="rs" if="{{!!$item.sub}}">{{$item.sub}}</text>
+      </list-item>
+    </list>
+    <div class="btnwrap">
+      <div class="btn" on:click="exit"><text class="bt">返回主界面</text></div>
+    </div>
+  </div>
+  <text class="toast" show="{{!!vm.toast}}">{{vm.toast}}</text>
+</stack>
