@@ -61,13 +61,11 @@ jobs:
       - name: 压缩页面 JS（控制单 JS 体积 <48KB）
         run: |
           set -e
-          F="${{ inputs.project_dir }}/entry/src/main/js/default/pages/index/index.js"
-          if [ -f "$F" ]; then
-            npm install --no-save terser
+          npm install --no-save terser
+          for F in "${{ inputs.project_dir }}"/entry/src/main/js/default/pages/*/*.js; do
             npx terser "$F" -c -m --ecma 5 --module -o "$F"
-            echo "minified $F"
-            wc -c "$F"
-          fi
+            echo "minified $F $(wc -c < "$F")"
+          done
 
       - name: 构建 LiteWearable 应用
         run: |
