@@ -11,32 +11,19 @@
     <text class="hint">liteWearable</text>
   </div>
 
-  <div class="page center-page" if="{{vm.screen=='create'}}">
+  <div class="page" if="{{vm.screen=='create'}}">
     <div class="c-title-wrap"><text class="c-title">开局创角</text></div>
-    <div class="c-card">
-      <div class="c-row">
-        <text class="c-k">姓名</text>
-        <text class="c-v">{{vm.create.name}} · {{vm.create.dao}} · {{vm.create.age}}岁</text>
-      </div>
-      <div class="c-row">
-        <text class="c-k">模式</text>
-        <text class="c-v">{{vm.create.modeName}}</text>
-      </div>
-      <div class="c-row">
-        <text class="c-k">出身</text>
-        <text class="c-v">{{vm.create.origin}}</text>
-      </div>
-      <div class="c-row">
-        <text class="c-k">灵根</text>
-        <text class="c-v">{{vm.create.lg}}</text>
-      </div>
-      <div class="c-row">
-        <text class="c-k">体质</text>
-        <text class="c-v">{{vm.create.phys}}</text>
-      </div>
-    </div>
+    <list class="c-list">
+      <list-item for="{{vm.items}}" class="crow" on:click="tap($idx)">
+        <div class="crow-l">
+          <text class="c-k">{{$item.tag}}</text>
+          <text class="c-v">{{$item.label}}</text>
+        </div>
+        <text class="c-s" if="{{!!$item.sub}}">{{$item.sub}}</text>
+      </list-item>
+    </list>
     <div class="c-btns">
-      <div class="small-btn c-btn" on:click="doReroll"><text class="small-t">换一个</text></div>
+      <div class="small-btn c-btn" on:click="doReroll"><text class="small-t">随机</text></div>
       <div class="small-btn main-a c-btn" on:click="doConfirm"><text class="small-tw">确认开局</text></div>
     </div>
   </div>
